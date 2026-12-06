@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Untold Archive — Каталог ивритской литературы</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-paper: #F8F7F4;
+      --bg-surface: #FFFFFF;
+      --bg-muted: #EFECE6;
+      --text-ink: #141413;
+      --text-muted: #57534E;
+      --border-hairline: #E4E0D8;
+      --accent-lapis: #1B365D;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background-color: var(--bg-paper);
+      color: var(--text-ink);
+      font-family: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .site-header {
+      border-bottom: 1px solid var(--border-hairline);
+      background: rgba(248, 247, 244, 0.94);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(8px);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      padding: 16px 0;
+    }
+
+    .brand {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--text-ink);
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .header-stats {
+      font-size: 0.8125rem;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .hero {
+      padding: 56px 0 40px;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .hero-kicker {
+      font-size: 0.75rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent-lapis);
+      font-weight: 600;
+      margin: 0 0 12px;
+    }
+
+    .hero-title {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: clamp(2.25rem, 4.5vw, 3.5rem);
+      font-weight: 600;
+      line-height: 1.08;
+      margin: 0 0 16px;
+      max-width: 18ch;
+    }
+
+    .hero-lead {
+      font-size: 1.05rem;
+      color: var(--text-muted);
+      max-width: 66ch;
+      margin: 0 0 28px;
+    }
+
+    .toc-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 20px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border-hairline);
+    }
+
+    .toc-nav a {
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--text-ink);
+      text-decoration: none;
+      padding: 4px 0;
+      border-bottom: 1px solid transparent;
+      transition: color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .toc-nav a:hover {
+      color: var(--accent-lapis);
+      border-bottom-color: var(--accent-lapis);
+    }
+
+    .catalog-section {
+      padding: 56px 0;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .section-header {
+      margin-bottom: 32px;
+      max-width: 72ch;
+    }
+
+    .section-kicker {
+      font-size: 0.75rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent-lapis);
+      font-weight: 600;
+      margin: 0 0 6px;
+    }
+
+    .section-title {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: clamp(1.75rem, 3vw, 2.35rem);
+      font-weight: 600;
+      margin: 0 0 10px;
+      line-height: 1.15;
+    }
+
+    .section-desc {
+      margin: 0;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    .authors-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 24px;
+      align-items: start;
+    }
+
+    .author-card,
+    .author-details {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: 6px;
+      padding: 24px;
+    }
+
+    .author-details { padding: 0; }
+
+    .author-summary {
+      list-style: none;
+      cursor: pointer;
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 20px 24px;
+      border-bottom: 1px solid transparent;
+    }
+
+    .author-details[open] .author-summary {
+      border-bottom-color: var(--border-hairline);
+    }
+
+    .author-summary::-webkit-details-marker { display: none; }
+
+    .author-heading strong {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 1.4rem;
+      font-weight: 600;
+      display: block;
+      line-height: 1.2;
+    }
+
+    .author-years, .tabular {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .author-body { padding: 18px 24px 24px; }
+
+    .author-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 14px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .author-name {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 1.45rem;
+      font-weight: 600;
+      margin: 0 0 4px;
+      line-height: 1.2;
+    }
+
+    .author-role {
+      margin: 0;
+      font-size: 0.8125rem;
+      color: var(--text-muted);
+    }
+
+    .author-count {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .author-bio {
+      margin: 0 0 18px;
+      font-size: 0.875rem;
+      color: var(--text-muted);
+    }
+
+    .works-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .work-item {
+      padding: 12px 0;
+      border-top: 1px solid var(--border-hairline);
+    }
+
+    .work-item:target {
+      background: rgba(27, 54, 93, 0.05);
+      padding-left: 10px;
+      padding-right: 10px;
+      margin-left: -10px;
+      margin-right: -10px;
+    }
+
+    .work-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 6px 12px;
+    }
+
+    .work-code {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+    }
+
+    .work-link {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: var(--accent-lapis);
+      text-decoration: none;
+      border-bottom: 1px solid rgba(27, 54, 93, 0.28);
+      transition: border-color 0.15s ease;
+    }
+
+    .work-link:hover {
+      border-bottom-color: var(--accent-lapis);
+    }
+
+    .work-meta {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-left: auto;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .work-summary {
+      margin: 6px 0 0;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    .site-footer {
+      padding: 36px 0 48px;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    @media (max-width: 640px) {
+      .authors-grid { grid-template-columns: 1fr; }
+      .work-meta { margin-left: 0; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="https://untoldarchive.com/ru/">Untold Archive</a>
+      <div class="header-stats">5 разделов · 9 авторов · 14 произведений</div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <p class="hero-kicker">Литературный архив · Сводный указатель</p>
+      <h1 class="hero-title">Каталог ивритской литературы</h1>
+      <p class="hero-lead">
+        Систематизированное собрание на русском языке в трёх уровнях: эпохи и литературные разделы от библейской поэзии до современной израильской прозы, великие поэты и писатели и их главные произведения.
+      </p>
+      <nav class="toc-nav" aria-label="Разделы каталога">
+        <a href="#he-biblical">Раздел I: Библейская традиция</a>
+        <a href="#he-medieval">Раздел II: Золотой век еврейской поэзии Испании</a>
+        <a href="#he-haskalah">Раздел III: Хаскала и возрождение иврита</a>
+        <a href="#he-revival">Раздел IV: Национальное возрождение и новая поэзия</a>
+        <a href="#he-modern">Раздел V: Агнон и израильская проза</a>
+      </nav>
+    </section>
+
+      <section class="catalog-section" id="he-biblical">
+        <div class="section-header">
+          <p class="section-kicker">Раздел I · I тыс. до н. э.</p>
+          <h2 class="section-title">Библейская традиция</h2>
+          <p class="section-desc">Книги Танаха на древнееврейском языке — основа всей последующей ивритской словесности, её образов, жанров и стиля.</p>
+        </div>
+        <div class="authors-grid">
+
+            <article class="author-card" id="author-tanakh">
+              <header class="author-header">
+                <div>
+                  <h3 class="author-name">Танах (Еврейская Библия)</h3>
+                  <p class="author-role">Священные тексты и поэзия древности · <span class="tabular">I тыс. до н. э.</span></p>
+                </div>
+                <span class="author-count">3 произв.</span>
+              </header>
+              <p class="author-bio">Собрание книг, составленных и редактировавшихся на протяжении столетий; авторство и точная датировка многих книг остаются предметом научных споров.</p>
+              <ul class="works-list">
+                <li class="work-item" id="work-tanakh-iov">
+                  <div class="work-row">
+                    <span class="work-code">ИВ-01.01</span>
+                    <a class="work-link" href="./works/tanakh-iov.html">Книга Иова</a>
+                    <span class="work-meta">I тыс. до н. э. (датировка спорна) · Философская поэма-диалог</span>
+                  </div>
+                  <p class="work-summary">История праведника Иова, лишённого имущества, детей и здоровья, и его споры с друзьями о причинах страдания и справедливости Бога.</p>
+                </li>
+                <li class="work-item" id="work-tanakh-pesn-pesney">
+                  <div class="work-row">
+                    <span class="work-code">ИВ-01.02</span>
+                    <a class="work-link" href="./works/tanakh-pesn-pesney.html">Песнь Песней</a>
+                    <span class="work-meta">I тыс. до н. э. (датировка спорна) · Лирическая поэма</span>
+                  </div>
+                  <p class="work-summary">Сборник любовных песен-диалогов юноши и девушки, полный образов природы и пастушеской жизни.</p>
+                </li>
+                <li class="work-item" id="work-tanakh-psalmy">
+                  <div class="work-row">
+                    <span class="work-code">ИВ-01.03</span>
+                    <a class="work-link" href="./works/tanakh-psalmy.html">Книга Псалмов (Теилим)</a>
+                    <span class="work-meta">I тыс. до н. э. · Сборник гимнов</span>
+                  </div>
+                  <p class="work-summary">Сто пятьдесят псалмов — молитвенных гимнов, плачей и благодарений, традиционно связываемых с именем царя Давида.</p>
+                </li>
+              </ul>
+            </article>
+        </div>
+      </section>
+
+      <section class="catalog-section" id="he-medieval">
+        <div class="section-header">
+          <p class="section-kicker">Раздел II · XI–XII века</p>
+          <h2 class="section-title">Золотой век еврейской поэзии Испании</h2>
+          <p class="section-desc">Светская и религиозная поэзия на иврите, созданная в мусульманской Испании: изысканная форма, философская глубина и тоска по Сиону.</p>
+        </div>
+        <div class="authors-grid">
+
+            <article class="author-card" id="author-ibn-gabirol">
+              <header class="author-header">
+                <div>
+                  <h3 class="author-name">Шломо ибн Габироль</h3>
+                  <p class="author-role">Поэт и философ · <span class="tabular">ок. 1021 – ок. 1058</span></p>
+                </div>
+                <span class="author-count">1 произв.</span>
+              </header>
+              <p class="author-bio">Один из крупнейших поэтов средневековой Испании, писавший религиозную и светскую поэзию на иврите.</p>
+              <ul class="works-list">
+                <li class="work-item" id="work-gabirol-korolevskiy-venec">
+                  <div class="work-row">
+                    <span class="work-code">ИВ-02.01</span>
+                    <a class="work-link" href="./works/gabirol-korolevskiy-venec.html">Королевский венец</a>
+                    <span class="work-meta">XI в. · Философско-религиозная поэма</span>
+                  </div>
+                  <p class="work-summary">Поэма о величии Творца и ничтожестве человека, соединяющая молитву с картиной мироздания.</p>
+                </li>
+              </ul>
+            </article>
+
+            <article class="author-card" id="author-yehuda-halevi">
+              <header class="author-header">
+                <div>
+                  <h3 class="author-name">Иехуда Галеви</h3>
+                  <p class="author-role">Поэт и мыслитель · <span class="tabular">ок. 1075–1141</span></p>
+                </div>
+                <span class="author-count">1 произв.</span>
+              </header>
+              <p class="author-bio">Поэт-лирик и религиозный мыслитель, чьи стихи о любви к Сиону стали классикой ивритской поэзии.</p>
+              <ul class="works-list">
+                <li class="work-item" id="work-halevi-sioniady">
+                  <div class="work-row">
+                    <span class="work-code">ИВ-02.02</span>
+                    <a class="work-link" href="./works/halevi-sioniady.html">Сионские элегии (Сиониды)</a>
+                    <span class="work-meta">XII в. · Лирический цикл</span>
+                  </div>
+                  <p class="work-summary">Стихотворения о тоске по утраченной Земле Израиля и желании увидеть Сион.</p>
+                </li>
+              </ul>
+            </article>
+        </div>
+      </section>
+
+      <section class="catalog-section" id="he-haskalah">
+        <div class="section-header">
+          <p class="section-kicker">Раздел III · XIX век</p>
+          <h2 class="section-title">Хаскала и возрождение иврита</h2>
+          <p class="section-desc">Просветительское движение, возвращающее иврит в светскую словесность: первый роман, большая поэма и спор о судьбе еврейского народа.</p>
+        </div>
+        <div class="authors-grid">
+
+            <article class="author-card" id="author-mapu">
+              <header class="author-header">
+                <div>
+                  <h3 class="author-name">Авраам Мапу</h3>
+                  <p class="author-role">Основоположник ивритского романа · <span class="tabular">1808–1867</span></p>
+                </div>
+                <span class="author-count">1 произв.</span>
+              </header>
+              <p class="author-bio">Литовский еврейский писатель, создавший первый роман на иврите.</p>
+              <ul class="works-list">
+                <li class="work-item" id="work-mapu-lyubov-siona">
+                  <div class="work-row">
+                    <span class="work-code">ИВ-03.01</span>
+                    <a class="work-link" href="./works/mapu-lyubov-siona.html">Любовь Сиона</a>
+                    <span class="work-meta">1853 · Исторический роман</span>
+                  </div>
+                  <p class="work-summary">Романтическая история любви в Иерусалиме эпохи царя Езекии, написанная библейским языком.</p>
+                </li>
+              </ul>
+            </article>
+
+            <article class="author-card" id="author-gordon">
+              <header class="author-header">
+                <div>
+                  <h3 class="author-name">Иегуда-Лейб Гордон</h3>
+                  <p class="author-role">Поэт эпохи Хаскалы · <span class="tabular">1830–1892</span></p>
+                </div>
+                <span class="author-count">1 произв.</span>
+              </header>
+              <p class="author-bio">Главный поэт еврейского Просвещения в России, критик религиозного консерватизма и общественного уклада.</p>
+              <ul class="works-list">
+                <li class="work-item" id="work-gordon-ostrie-yud">
+                  <div class="work-row">
+                    <span class="work-code">ИВ-03.02</span>
+                    <a class="work-link" href="./works/gordon-ostrie-yud.html">Острие буквы «йуд»</a>
+                    <span class="work-meta">1878 · Поэма</span>
+                  </div>
+                  <p class="work-summary">Поэма о судьбе еврейской женщины Бат-Шуа, которую губят формализм закона и общественные предрассудки.</p>
+                </li>
+              </ul>
+            </article>
+        </div>
+      </section>
+
+      <section class="catalog-section" id="he-revival">
+        <div class="section-header">
+          <p class="section-kicker">Раздел IV · 1898–1904</p>
+          <h2 class="section-title">Национальное возрождение и новая поэзия</h2>
+          <p class="section-desc">Рубеж XIX–XX веков: рождение современной ивритской лирики и национальной поэмы о трагедии и надежде.</p>
+        </div>
+        <div class="authors-grid">
+
+            <article class="author-card" id="author-bialik">
+              <header class="author-header">
+                <div>
+                  <h3 class="author-name">Хаим-Нахман Бялик</h3>
+                  <p class="author-role">Национальный поэт, классик современного иврита · <span class="tabular">1873–1934</span></p>
+                </div>
+                <span class="author-count">2 произв.</span>
+              </header>
+              <p class="author-bio">Поэт, прозаик и редактор, которого считают национальным поэтом нового иврита.</p>
+              <ul class="works-list">
+                <li class="work-item" id="work-bialik-ha-matmid">
+                  <div class="work-row">
+                    <span class="work-code">ИВ-04.01</span>
+                    <a class="work-link" href="./works/bialik-ha-matmid.html">Ха-Матмид («Прилежный»)</a>
+                    <span class="work-meta">1898 · Поэма</span>
+                  </div>
+                  <p class="work-summary">Поэма о юноше-талмудисте, который, не замечая жизни, посвящает себя изучению Торы в стенах иешивы.</p>
+                </li>
+                <li class="work-item" id="work-bialik-skazanie-o-pogrome">
+                  <div class="work-row">
+                    <span class="work-code">ИВ-04.02</span>
+                    <a class="work-link" href="./works/bialik-skazanie-o-pogrome.html">Сказание о погроме</a>
+                    <span class="work-meta">1904 · Поэма</span>
+                  </div>
+                  <p class="work-summary">Поэма-обвинение, написанная после Кишинёвского погрома 1903 года, о страдании и бессилии народа.</p>
+                </li>
+              </ul>
+            </article>
+        </div>
+      </section>
+
+      <section class="catalog-section" id="he-modern">
+        <div class="section-header">
+          <p class="section-kicker">Раздел V · XX–XXI века</p>
+          <h2 class="section-title">Агнон и израильская проза</h2>
+          <p class="section-desc">Большие романы нобелевского лауреата Агнона и проза израильских писателей второй половины XX века о доме, семье, памяти и государстве.</p>
+        </div>
+        <div class="authors-grid">
+
+            <article class="author-card" id="author-agnon">
+              <header class="author-header">
+                <div>
+                  <h3 class="author-name">Шмуэль-Йосеф Агнон</h3>
+                  <p class="author-role">Прозаик, лауреат Нобелевской премии по литературе (1966) · <span class="tabular">1888–1970</span></p>
+                </div>
+                <span class="author-count">2 произв.</span>
+              </header>
+              <p class="author-bio">Родом из Галиции, один из главных прозаиков на иврите; его проза соединяет традиционный язык с модернистской рефлексией.</p>
+              <ul class="works-list">
+                <li class="work-item" id="work-agnon-prostaya-istoriya">
+                  <div class="work-row">
+                    <span class="work-code">ИВ-05.01</span>
+                    <a class="work-link" href="./works/agnon-prostaya-istoriya.html">Простая история</a>
+                    <span class="work-meta">1935 · Роман</span>
+                  </div>
+                  <p class="work-summary">Роман о галицийском местечке Бучач и несчастной любви молодого Хирша к бедной Блюме.</p>
+                </li>
+                <li class="work-item" id="work-agnon-vchera-pozavchera">
+                  <div class="work-row">
+                    <span class="work-code">ИВ-05.02</span>
+                    <a class="work-link" href="./works/agnon-vchera-pozavchera.html">Вчера-позавчера</a>
+                    <span class="work-meta">1945 · Роман</span>
+                  </div>
+                  <p class="work-summary">История молодого поселенца Ицхака Кумера, приехавшего в Палестину во времена Второй алии.</p>
+                </li>
+              </ul>
+            </article>
+
+            <article class="author-card" id="author-oz">
+              <header class="author-header">
+                <div>
+                  <h3 class="author-name">Амос Оз</h3>
+                  <p class="author-role">Прозаик и публицист · <span class="tabular">1939–2018</span></p>
+                </div>
+                <span class="author-count">2 произв.</span>
+              </header>
+              <p class="author-bio">Иерусалимский писатель, автор романов и эссе, один из самых известных израильских прозаиков.</p>
+              <ul class="works-list">
+                <li class="work-item" id="work-oz-moy-mikhael">
+                  <div class="work-row">
+                    <span class="work-code">ИВ-05.03</span>
+                    <a class="work-link" href="./works/oz-moy-mikhael.html">Мой Михаэль</a>
+                    <span class="work-meta">1968 · Роман</span>
+                  </div>
+                  <p class="work-summary">Роман о жизни молодой иерусалимки Ханы и её замкнутом внутреннем мире в 1950-е годы.</p>
+                </li>
+                <li class="work-item" id="work-oz-povest-o-lyubvi-i-tme">
+                  <div class="work-row">
+                    <span class="work-code">ИВ-05.04</span>
+                    <a class="work-link" href="./works/oz-povest-o-lyubvi-i-tme.html">Повесть о любви и тьме</a>
+                    <span class="work-meta">2002 · Автобиографический роман</span>
+                  </div>
+                  <p class="work-summary">Семейная хроника и история детства автора в Иерусалиме эпохи основания государства.</p>
+                </li>
+              </ul>
+            </article>
+
+            <article class="author-card" id="author-yehoshua">
+              <header class="author-header">
+                <div>
+                  <h3 class="author-name">Авраам Б. Иегошуа</h3>
+                  <p class="author-role">Прозаик и драматург · <span class="tabular">1936–2022</span></p>
+                </div>
+                <span class="author-count">1 произв.</span>
+              </header>
+              <p class="author-bio">Израильский писатель, чьи романы сочетают семейную историю с размышлениями об идентичности и истории.</p>
+              <ul class="works-list">
+                <li class="work-item" id="work-yehoshua-mister-mani">
+                  <div class="work-row">
+                    <span class="work-code">ИВ-05.05</span>
+                    <a class="work-link" href="./works/yehoshua-mister-mani.html">Мистер Мани</a>
+                    <span class="work-meta">1990 · Роман</span>
+                  </div>
+                  <p class="work-summary">Роман, составленный из пяти бесед и прослеживающий историю семьи Мани на протяжении нескольких поколений.</p>
+                </li>
+              </ul>
+            </article>
+        </div>
+      </section>
+  </main>
+
+  <footer class="container site-footer">
+    <span>Untold Archive — Собрание ивритской литературы</span>
+    <span>© <a href="https://untoldarchive.com/ru/" class="work-link">UntoldArchive.com</a></span>
+  </footer>
+</body>
+</html>
